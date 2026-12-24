@@ -1,0 +1,32 @@
+{
+  "lipe.csv": {
+    "source": "https://zenodo.org/api/records/7478650/files/lipe_gps_ex32.csv/content",
+    "bytes": 596695,
+    "sourceChecksum": "md5:2f6533404593bddf7bed10d4e5da80b3",
+    "sha256": "033e8e4ae31bc2fda9435291092744fd623358680c795558c5939ee7464dbfe2"
+  },
+  "hase.csv": {
+    "source": "https://zenodo.org/api/records/7478650/files/hase_ex33.csv/content",
+    "bytes": 345941,
+    "sourceChecksum": "md5:b000c486feff66e45464ae3c69771092",
+    "sha256": "31749d7d9efc7eab1f0d3911c5be29b3b863fa0602797ba85a6929a3a67151cd"
+  },
+  "sese.csv": {
+    "source": "https://zenodo.org/api/records/7478650/files/sese_extra.csv/content",
+    "bytes": 1224483,
+    "sourceChecksum": "md5:72a7fb822420564dac1c77f99517ea06",
+    "sha256": "decec8d65eb705a5cf512ccab3e63e199c3709346b77b29e960ef18305a18f50"
+  },
+  "animREADME.txt": {
+    "source": "https://zenodo.org/api/records/7478650/files/README.md/content",
+    "bytes": 4325,
+    "sourceChecksum": "md5:acfe6bad2da714c458c2c71bba289e91",
+    "sha256": "d25f520afe3f7e70c431c31bd99e20013adc91dfcf2c4fce66ec24cda215ea22"
+  },
+  "penguinfeeding.csv": {
+    "source": "https://zenodo.org/api/records/7478650/files/lipe_pc_ex32.csv/content",
+    "bytes": 196252,
+    "sourceChecksum": "md5:76f5706b37d4dd9bbf23b1c641ec4199",
+    "sha256": "965d8b4916f5dfef864c5a08cb97da9bf79fa32bfdb48532a58fc6f6b5dc351b"
+  }
+}

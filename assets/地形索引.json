@@ -1,0 +1,58 @@
+[
+  {
+    "name": "planet",
+    "file": "planet.i16.gz",
+    "west": -180,
+    "south": -90,
+    "width": 1801,
+    "height": 901,
+    "minutes": 12,
+    "minimum": -10712,
+    "maximum": 7209,
+    "source": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.dods?altitude%5B(-90):12:(90)%5D%5B(-180):12:(180)%5D",
+    "originalSha256": "e2690de87938dfd530d141598b48eaab445d4e2180f698a53e45f5e3c30ddd59",
+    "sha256": "c6b710e61b1b0e10d6f7e28d06a390c862247365ed15b7be71b6a179200b3032"
+  },
+  {
+    "name": "northern",
+    "file": "northern.i16.gz",
+    "west": -79,
+    "south": 37,
+    "width": 1411,
+    "height": 1051,
+    "minutes": 2,
+    "minimum": -5994,
+    "maximum": 3200,
+    "source": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.dods?altitude%5B(37):2:(72)%5D%5B(-79):2:(-32)%5D",
+    "originalSha256": "88de596574472224a85519da384bc7826ead451d2e65a964d1bd125b8ddf6d5d",
+    "sha256": "22e49593eb4b82c786a6c975223fc45bd5d7988e07fc0399b76b389414f56984"
+  },
+  {
+    "name": "southern",
+    "file": "southern.i16.gz",
+    "west": 49,
+    "south": -77,
+    "width": 2581,
+    "height": 1051,
+    "minutes": 2,
+    "minimum": -6680,
+    "maximum": 3764,
+    "source": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.dods?altitude%5B(-77):2:(-42)%5D%5B(49):2:(135)%5D",
+    "originalSha256": "3e612a051cdeb27e76ad3aac47b50164a906de79b4c6e911e419f410c8eab820",
+    "sha256": "f5d1404a069ce383b3ec6419e9eddec8bde579b31e7551972f4b82d8576a64bf"
+  },
+  {
+    "name": "australia",
+    "file": "australia.i16.gz",
+    "west": 148,
+    "south": -38,
+    "width": 241,
+    "height": 241,
+    "minutes": 1,
+    "minimum": -5202,
+    "maximum": 2105,
+    "source": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.dods?altitude%5B(-38):1:(-34)%5D%5B(148):1:(152)%5D",
+    "originalSha256": "8c0e9ac0ead8b4ae447bee9f5ad8b6afd5e099a91c1630ff840689e82ec06bfa",
+    "sha256": "88c2344f2b39f93683b60cca03dc61373695dc7317fd2821149c48f584214f48"
+  }
+]

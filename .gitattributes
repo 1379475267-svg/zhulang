@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.html linguist-generated=true
+src/index.html linguist-generated=false
+*.mp3 binary
+*.wav binary
+*.jpg binary
+*.png binary
+*.gz binary
+assets/** -text
+vendor/** -text linguist-vendored=true
+docs/header.svg linguist-generated=true
+"\345\216\237\345\247\213\346\225\260\346\215\256/**" -text

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f7f2"><title>逐浪 · 海洋动物旅行地图</title><link rel="icon" href="data:,"><!--style--></head>
+<body>
+<header id="top" class="row">
+ <div class="brand row">
+  <svg width="42" height="42" viewBox="0 0 44 44" fill="none" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="currentColor"/>
+   <path d="M6 24c6 0 8-11 16-11 6 0 8 5 8 8-5-4-10-1-11 3 4 3 11 2 17-2-3 6-10 8-18 5-5-3-9-1-12 0z" fill="#f9f9ed"/>
+   <circle cx="31" cy="10" r="3.1" fill="#ffcb64"/><path d="M10 31c8-3 13 6 23-1" stroke="#f9f9ed" stroke-width="2" stroke-linecap="round"/>
+  </svg><strong>逐浪</strong><span>海洋动物旅行地图</span>
+ </div>
+ <div class="grow"></div>
+ <button class="nav" aria-label="轨迹对比" id="compare"><i data-icon="ChartSpline"></i><span>轨迹对比</span></button>
+ <button class="nav" aria-label="导入轨迹" id="import"><i data-icon="Upload"></i><span>导入轨迹</span></button>
+ <button class="icon" id="help" aria-label="使用说明和数据来源" title="使用说明和数据来源"><i data-icon="CircleHelp" data-size="20"></i></button>
+ <button class="btn primary" aria-label="导出" id="export"><i data-icon="ImageDown" data-size="17"></i><span>导出</span></button>
+</header>
+<div id="workspace">
+ <aside id="side">
+  <header class="row sideTop"><h2 class="grow">旅行档案</h2><button id="browse" class="link">切换动物 <i data-icon="ChevronDown" data-size="15"></i></button></header>
+  <div class="portrait" id="cover"><span id="badge"></span><button class="coverArrow" id="prev" aria-label="上一只"><i data-icon="ChevronLeft"></i></button><button class="coverArrow" id="next" aria-label="下一只"><i data-icon="ChevronRight"></i></button></div>
+  <div id="who"><div class="row"><h1 class="grow ellipsis" id="animal"></h1><button id="facts" class="icon" aria-label="定位筛选与来源" title="定位筛选与来源"><i data-icon="Info"></i></button></div>
+   <div id="latin"></div><div class="row" id="areaRow"><i data-icon="MapPin" data-size="15"></i><span id="area"></span></div></div>
+  <p id="story"></p>
+  <section id="numbers">
+    <div class="row"><span>记录跨度</span><strong id="duration"></strong></div>
+    <div class="row"><span>最远离起点</span><strong id="far"></strong></div>
+    <div class="row"><span>回放点 / 原始点</span><strong id="counts"></strong></div>
+  </section>
+  <section id="jump">
+   <button id="toFar" class="row"><i data-icon="Target" data-size="17"></i>跳到最远点 <i data-icon="ArrowRight" data-size="16"></i></button>
+   <button id="toNext" class="row"></button>
+  </section>
+  <section id="more"><div class="row"><h3 class="grow">换个物种</h3><button class="link" id="browseAll">全部轨迹</button></div><div id="suggestions"></div></section>
+ </aside>
+ <div id="mobileAnimal" class="row"><button id="mobileSwitch" class="row grow"><span id="mPhoto"></span><span class="grow ellipsis" id="mName"></span><i data-icon="ChevronDown" data-size="16"></i></button><button class="icon" id="mFacts" title="定位与来源" aria-label="定位与来源"><i data-icon="Info"></i></button></div>
+ <main>
+  <div id="atlas">
+   <canvas id="terrain"></canvas><canvas id="route"></canvas><canvas id="live" tabindex="0" role="region" aria-label="轨迹地图，拖动平移，点击轨迹上的点可回放，方向键逐点查看"></canvas>
+   <button class="glass" id="readout" title="当前定位详情">
+    <div class="row"><b></b><span id="fixTitle">距起点</span><i data-icon="Info" data-size="14"></i></div>
+    <strong id="offset"></strong><small class="num" id="coords"></small>
+   </button>
+   <div id="mapTools">
+    <div class="glass toolGroup"><button id="zoomIn" title="放大" aria-label="放大"><i data-icon="Plus"></i></button><button id="zoomOut" title="缩小" aria-label="缩小"><i data-icon="Minus"></i></button></div>
+    <button class="glass" id="fit" title="查看整条轨迹" aria-label="查看整条轨迹"><i data-icon="Maximize"></i></button>
+    <button class="glass" id="locate" title="定位到回放点" aria-label="定位到回放点"><i data-icon="LocateFixed"></i></button>
+    <button class="glass" id="layers" title="地图图层" aria-label="地图图层" aria-expanded="false"><i data-icon="Layers"></i></button>
+   </div>
+   <div id="layerBox" hidden><strong>地图图层</strong>
+    <label><input type="checkbox" id="showFuture" checked>后续轨迹</label>
+    <label><input type="checkbox" id="showRaw">原始定位点</label>
+    <label><input type="checkbox" id="showGrid" checked>经纬网与地名</label>
+    <label><input type="checkbox" id="showError" checked>当前误差椭圆</label>
+    <small id="layerHint"></small>
+   </div>
+   <div id="tooltip" class="glass" hidden></div>
+   <div id="load" class="glass">正在绘制海底地形…</div>
+   <canvas id="globe" aria-label="当前位置所在半球示意"></canvas>
+   <div id="keyBar" class="row"><span id="legendLine"></span>已回放<span id="keyFuture" class="row"><b></b>后续</span><span id="keyRaw" class="row" hidden><b></b>原始点</span><span id="keyGap" hidden>定位间断</span></div>
+   <small id="credit">NOAA ETOPO1 · Natural Earth</small>
+  </div>
+  <section id="timeline">
+   <div class="row" id="control">
+    <button class="icon" id="startOver" title="回到起点（Home）" aria-label="回到起点"><i data-icon="RotateCcw" data-size="17"></i></button>
+    <button class="icon" id="back" title="上一个定位点" aria-label="上一个定位点"><i data-icon="StepBack"></i></button>
+    <button class="icon" id="play" title="回放或暂停（空格）" aria-label="播放"><i data-icon="Play" data-size="20"></i></button>
+    <button class="icon" id="forward" title="下一个定位点" aria-label="下一个定位点"><i data-icon="StepForward"></i></button>
+    <div id="date"><strong id="moment"></strong><small>UTC</small></div>
+    <div class="grow"></div><select id="chartType" aria-label="时间轴指标"></select>
+    <select id="speed" aria-label="回放速度" title="1× 约用 45 秒回放一趟"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1.0×</option><option value="2">2.0×</option><option value="4">4.0×</option></select>
+   </div>
+   <div id="chartWrap"><canvas id="plot"></canvas><div id="cursor"></div><div id="chartHint" hidden></div>
+   <input type="range" min="0" max="100000" step="1" value="0" id="scrub" aria-label="拖动选择回放时间"></div>
+   <div class="row" id="endpoints"><span id="first"></span><small class="grow" id="detail"></small><span id="last"></span></div>
+  </section>
+ </main>
+</div>
+<dialog id="sheet" aria-labelledby="dialogTitle"><header class="row"><h2 id="dialogTitle"></h2><button class="icon" id="closeDialog" title="关闭" aria-label="关闭"><i data-icon="X"></i></button></header><div id="dialogBody"></div></dialog>
+<div id="toast" hidden role="status" aria-live="polite"></div>
+<!--bundle--></body></html>
